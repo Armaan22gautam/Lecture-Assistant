@@ -48,10 +48,12 @@ def start_backend():
 
     with st.spinner("🚀 Starting backend server..."):
         try:
+            # Create a log file for backend errors
+            log_file = open("backend_errors.log", "w")
             subprocess.Popen(
                 [sys.executable, "main.py"],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stdout=log_file,
+                stderr=log_file,
                 creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
             )
         except Exception as e:
@@ -59,12 +61,12 @@ def start_backend():
             return False
 
         # Wait for backend to become available
-        for _ in range(30):
+        for _ in range(60): # Increased from 30 to 60
             time.sleep(1)
             if is_backend_running():
                 return True
 
-    st.error("Backend did not start within 30 seconds.")
+    st.error("Backend did not start within 60 seconds. Check backend_errors.log for details.")
     return False
 
 
