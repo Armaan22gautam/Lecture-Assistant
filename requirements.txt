@@ -1,0 +1,25 @@
+streamlit>=1.30.0
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.6
+httpx>=0.26.0
+aiofiles>=23.2.1
+
+# LangChain / LangGraph
+langchain>=0.1.0
+langchain-mistralai>=0.0.4
+langchain-community>=0.0.10
+langgraph>=0.0.28
+langchain-text-splitters>=0.0.1
+
+# Vector store
+chromadb>=0.4.22
+
+# Transcription
+faster-whisper>=1.0.0
+
+# Audio processing (ffmpeg must be installed on the system)
+
+# DOCX export
+python-docx>=1.1.0
